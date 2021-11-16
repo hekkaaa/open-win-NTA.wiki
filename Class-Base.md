@@ -23,6 +23,14 @@
 
 - `Ip` - _Ip адрес._ [string]
 - `Port `- _Порт хоста_ [string]
-- `Port `- _Порт хоста_ [string]
-- `Port `- _Порт хоста_ [string]
-- `Port `- _Порт хоста_ [string]      
+- `percentLoss`- _Процент потерь до хоста_ [double]
+- `minPing`- _Минимальный пинг_ [int]
+- `middlePing`- Средняя задержка [int]      
+- `maxPing`- _Максимальный пинг_ [int]
+- `HostName`- _Имя хопа_ [string]
+- `_pingDelay`- _Список всех значений задержки до хопа от начала до момента запроса информации по нему_ [List<uint>, **PRIVATE**]
+- `counterPacket`- _Всего отправленный пакетов ICMP к хосту_ [int]
+- `counterLossPacket`- _Количество отсутствия ICPM ответа от хоста_ [int]
+
+### Свойства класса
+- `PingDelay `- обращается к полю `_pingDelay`.

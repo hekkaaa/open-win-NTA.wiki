@@ -1,13 +1,13 @@
 # BaseLoop
 Класс запускающий цикл сбора данных и вывода в консоль.
-### Содержит внутренние Методы:
+### Методы:
 
 - **LoopStatistics(List<Base.BaseIp> list)** - _запускает бесконечный цикл ICMP запросов до хостов из списка и сбор информации по их результату._ [**private**, **void**]
 - **FillingPropertyBaseIp**(List<Base.BaseIp> list) - _Заполняет все экземпляры класса через свойство Ip._ [**private**, **void**]
 - **CreateBaseIpList**(string host) - _Создает N экземпляров класса Base.BaseIp() от числа хопов._ [**private**, return **List<Base.BaseIp>**]
 - **ConvertTableFormat**(string host) - _Делает трассировку хоста с помощью `(List<IPAddress>)Network.TraceRoute.GetTraceRoute(host)` + конверт формата `List<IPAddress>` полученного из `List<IPAddress>)Network.TraceRoute.GetTraceRoute(host)` для корректной работы дальше по коду._ [**private**, return **List<string>**]
 
-### Поле класса:
+### Поля класса:
 - **List<string> _ipList** - Содержит список экземпляров класса каждого IP из трассировки.
 
 ### Упрощенная схема работы:

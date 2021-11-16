@@ -1,4 +1,6 @@
 # BaseLoop
+[**NoStatic**]
+
 Класс запускающий цикл сбора данных и вывода в консоль.
 ### Методы:
 
@@ -17,7 +19,11 @@
 Создаем экземпляр главного класса `BaseLopp(host)` => создание экземпляра  `Network.CheckAvailability()` Делает проверку доступности хоста => проверка if/else с помощью метода класса .CheckStatus() => `CreateBaseIpList(host)` в начале запускает метод `ConvertTableFormat(string host)` который делает трассировку до хоста и возвращаем List<string> со списком IP. Следом по **Count** делаем такое же количество экземпляров класса `Base.BaseIp()` в `List<Base.BaseIp> list` и возвращаем его => `FillingPropertyBaseIp(List<Base.BaseIp> list)` заполняет циклом поля классов через свойства **.HostName** и **.Ip**. => `LoopStatistics(List<Base.BaseIp> list)` запускается бесконечный цикл **while(true)** в методе. Делается ICMP запросы до хостов из передаваемого списка **list** `Network.IcmpPing ping = new Network.IcmpPing()` и `PingReply result = ping.IcmpRequest(ip.Ip)`, далее обрабатываются через if\else результаты, через свойство **.Status** и ошибки. => `Algorithm.StatisticAlgorithm.RateLosses(ip.counterPacket, ip.counterLossPacket)` Запускается алгоритм подсчета потерь через свойства get каждого экземпляра в списке => `Thread.Sleep(200)` намеренная задержка => Цикл foreach кончается => `View.ViewConsole view = new View.ViewConsole(list)` данные улетают на консоль.
  
 
+***
+
 # BaseIp
+[**NoStatic**]
+
 Класс используется для хранения данных по каждому хосту из списка трассировки.
 ### Поля класса:
 
